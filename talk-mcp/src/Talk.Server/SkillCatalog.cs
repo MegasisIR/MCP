@@ -5,7 +5,6 @@ using System.Text.Json.Nodes;
 using ModelContextProtocol;
 using ModelContextProtocol.Protocol;
 using ModelContextProtocol.Server;
-using Talk.Infrastructure;
 
 namespace Talk.Server;
 
@@ -33,7 +32,7 @@ internal sealed class SkillCatalog
             {
                 var relative = Path.GetRelativePath(directory, path).Replace('\\', '/');
                 var uri = prefix + relative;
-                var text = File.ReadAllText(path).Replace("npm run login", TalkAuth.LoginCommand);
+                var text = File.ReadAllText(path);
                 var bytes = Encoding.UTF8.GetBytes(text);
                 var digest = "sha256:" + Convert.ToHexStringLower(SHA256.HashData(bytes));
                 files[uri] = new(uri, text, bytes.Length, digest);

@@ -5,7 +5,8 @@ using Talk.Infrastructure;
 
 namespace Talk.Server;
 
-internal sealed class Commands(TalkSettings settings, ChromeLogin login, TalkAuth auth, ConversationService conversations)
+internal sealed class Commands(TalkSettings settings, ChromeLogin login, TalkAuth auth, ConversationService conversations,
+    IConfiguration configuration)
 {
     public async Task<int> RunAsync(string[] args, CancellationToken cancellationToken)
     {
@@ -25,13 +26,14 @@ internal sealed class Commands(TalkSettings settings, ChromeLogin login, TalkAut
                 foreach (var thread in threads.OfType<JsonObject>())
                     Console.WriteLine($" - {thread["id"]} {thread["title"]} ({(thread["group"]?.GetValue<bool>() == true ? "group" : "direct")})");
                 return 0;
-            case ["smoke"]:
-                return await SmokeCheck.RunAsync(cancellationToken);
+            case ["smoke"] or ["smoke", "--live"]:
+                var endpoint = new Uri($"http://127.0.0.1:{TalkHost.GetPort(configuration)}{TalkHost.McpPath}");
+                return await SmokeCheck.RunAsync(endpoint, args.Length == 2, cancellationToken);
             case ["capture"] or ["capture", _]:
                 await TrafficCapture.RunAsync(args.Length == 2 ? args[1] : settings.BaseUrl, cancellationToken);
                 return 0;
             default:
-                Console.Error.WriteLine("Usage: Talk.Server [serve|login|status|smoke|capture [url]]");
+                Console.Error.WriteLine("Usage: Talk.Server [serve|login|status|smoke [--live]|capture [url]]");
                 return 2;
         }
     }

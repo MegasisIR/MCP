@@ -134,6 +134,14 @@
           "ModelContextProtocol.Core": "1.1.0"
         }
       },
+      "ModelContextProtocol.AspNetCore": {
+        "type": "Transitive",
+        "resolved": "1.1.0",
+        "contentHash": "I6jXZq7tTYzP9oWpZSnyUqveHWXOLykmPv9mrTyyYqwb0ZUgqVajp96Iu2opSeL/bjBfKV4Lwc2hZUXWCnAUnA==",
+        "dependencies": {
+          "ModelContextProtocol": "1.1.0"
+        }
+      },
       "ModelContextProtocol.Core": {
         "type": "Transitive",
         "resolved": "1.1.0",
@@ -267,11 +275,8 @@
       "talk.server": {
         "type": "Project",
         "dependencies": {
-          "ModelContextProtocol": "[1.1.0, )",
+          "ModelContextProtocol.AspNetCore": "[1.1.0, )",
           "Serilog.AspNetCore": "[9.0.0, )",
-          "Serilog.Formatting.Compact": "[3.0.0, )",
-          "Serilog.Settings.Configuration": "[9.0.0, )",
-          "Serilog.Sinks.File": "[6.0.0, )",
           "Talk.Infrastructure": "[1.0.0, )"
         }
       }
