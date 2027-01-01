@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Talk.Core/Talk.Core.csproj" />
+    <Project Path="src/Talk.Infrastructure/Talk.Infrastructure.csproj" />
+    <Project Path="src/Talk.Server/Talk.Server.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Talk.Tests/Talk.Tests.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="../Talk.Core/Talk.Core.csproj" />
+    <PackageReference Include="Microsoft.Playwright" Version="1.66.1" />
+  </ItemGroup>
+</Project>
